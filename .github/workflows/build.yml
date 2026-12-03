@@ -1,0 +1,22 @@
+name: Python Build
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build Project
+        run: python -m py_compile main.py
+
+      - name: Run Project
+        run: python main.py
